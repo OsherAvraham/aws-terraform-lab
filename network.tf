@@ -42,3 +42,36 @@ resource "aws_route_table_association" "public" {
   subnet_id      = aws_subnet.public.id
   route_table_id = aws_route_table.public.id
 }
+
+# Elastic IP for the NAT Gateway
+resource "aws_eip" "nat" {
+  domain = "vpc"
+  tags   = { Name = "lab-nat-eip" }
+}
+
+# NAT Gateway: lives in the PUBLIC subnet
+resource "aws_nat_gateway" "lab" {
+  allocation_id = aws_eip.nat.id
+  subnet_id     = aws_subnet.public.id
+  tags          = { Name = "lab-nat" }
+
+  depends_on = [aws_internet_gateway.lab]
+}
+
+# Route table for the PRIVATE subnet
+resource "aws_route_table" "private" {
+  vpc_id = aws_vpc.lab.id
+
+  route {
+    cidr_block     = "0.0.0.0/0"
+    nat_gateway_id = aws_nat_gateway.lab.id
+  }
+
+  tags = { Name = "lab-private-rt" }
+}
+
+# Attach the private subnet to its new route table
+resource "aws_route_table_association" "private" {
+  subnet_id      = aws_subnet.private.id
+  route_table_id = aws_route_table.private.id
+}
