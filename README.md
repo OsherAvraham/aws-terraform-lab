@@ -21,7 +21,7 @@ flowchart LR
       end
       subgraph PRIV["Private subnets · 1a + 1b"]
         EC2["EC2 app server<br/>IMDSv2 · encrypted disk<br/>no public IP"]
-        RDS[("RDS PostgreSQL<br/>encrypted · TLS only<br/>not public")]
+        RDS[("RDS PostgreSQL<br/>encrypted · TLS enforced<br/>not public")]
       end
       S3GW["S3 gateway endpoint"]
     end
