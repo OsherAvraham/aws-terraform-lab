@@ -1,6 +1,6 @@
 resource "aws_ecr_repository" "hello" {
   name                 = "hello-service"
-  image_tag_mutability = "IMMUTABLE" # MUTABLE or IMMUTABLE?
+  image_tag_mutability = "IMMUTABLE" # a pushed tag can never be overwritten
   force_delete         = true        # lab: let destroy delete a repo that still has images
 
   image_scanning_configuration {

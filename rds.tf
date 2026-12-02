@@ -37,14 +37,14 @@ resource "aws_db_instance" "lab" {
   publicly_accessible    = false
   multi_az               = false
 
-  backup_retention_period = 1    # automated backups פעילים (PITR)
-  skip_final_snapshot     = true # מעבדה: בלי snapshot במחיקה
+  backup_retention_period = 1    # automated backups enabled (point-in-time recovery)
+  skip_final_snapshot     = true # lab only: no final snapshot on destroy
   deletion_protection     = false
 
   tags = { Project = "aws-terraform-lab" }
 }
 
-# ה-EC2 צריך לקרוא את הסיסמה, ורק את ה-secret הזה
+# The EC2 role can read this one secret only (least privilege)
 resource "aws_iam_role_policy" "ec2_read_db_secret" {
   name = "read-db-secret"
   role = aws_iam_role.ec2_ssm.id
